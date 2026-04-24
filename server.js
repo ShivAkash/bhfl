@@ -79,7 +79,9 @@ app.post("/bfhl", (req, res) => {
     invalid_entries: invalid,
     duplicate_edges: dup,
     summary: {
-      total_trees: trees.length
+      total_trees: nonCyclic.length,
+      total_cycles: cyclic.length,
+      largest_tree_root
     }
   });
 });
