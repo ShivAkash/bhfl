@@ -73,18 +73,18 @@ app.post("/bfhl", (req, res) => {
   let trees = makeTrees(valid);
 
   res.json({
-    user_id: USER_ID,
-    email_id: EMAIL_ID,
-    college_roll_number: ROLL_NUMBER,
-    hierarchies: trees,
-    invalid_entries: invalid,
-    duplicate_edges: dup,
-    summary: {
-      total_trees: nonCyclic.length,
-      total_cycles: cyclic.length,
-      largest_tree_root
-    }
-  });
+  user_id: USER_ID,
+  email_id: EMAIL_ID,
+  college_roll_number: ROLL_NUMBER,
+  hierarchies: trees,
+  invalid_entries: invalid,
+  duplicate_edges: dup,
+  summary: {
+    total_trees: trees.length,
+    total_cycles: 0,
+    largest_tree_root: trees.length ? trees[0].root : ""
+  }
+});
 });
 
 const PORT = process.env.PORT || 3000;
