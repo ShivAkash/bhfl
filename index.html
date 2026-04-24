@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>BFHL UI</title>
+</head>
+
+<body style="background:#111;color:#ddd;font-family:monospace;padding:20px">
+
+<h3>BFHL API tester</h3>
+
+<textarea id="input" style="width:100%;height:100px;background:#222;color:#fff">
+A->B, A->C, B->D
+</textarea>
+<br><br>
+
+<button onclick="send()">send</button>
+
+<pre id="out" style="margin-top:20px;background:#222;padding:10px"></pre>
+
+<script>
+const API = "http://localhost:3000/bfhl";
+
+function send() {
+  let raw = document.getElementById("input").value;
+
+  let arr = raw.split(/[\n,]+/)
+    .map(x => x.trim())
+    .filter(x => x);
+
+  fetch(API, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ data: arr })
+  })
+  .then(r => r.json())
+  .then(d => {
+    document.getElementById("out").textContent =
+      JSON.stringify(d, null, 2);
+  })
+  .catch(e => {
+    document.getElementById("out").textContent = "error: " + e;
+  });
+}
+</script>
+
+</body>
+</html>
